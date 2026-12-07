@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><title>Pedro Barbosa · Personal Trainer</title><style>
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><title>Pedro Barbosa · Personal Trainer</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#111111"><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PB Treino"><style>
 :root{--bg:#fff;--b2:#f5f5f7;--tx:#1d1d1f;--mu:#6e6e73;--b:#0071e3;--ln:#e5e5ea;--ok:#30d158;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--b2:#1c1c1e;--tx:#f5f5f7;--mu:#a1a1a6;--b:#2997ff;--ln:#2c2c2e}}
 :root[data-theme=dark]{--bg:#000;--b2:#1c1c1e;--tx:#f5f5f7;--mu:#a1a1a6;--b:#2997ff;--ln:#2c2c2e}
@@ -232,7 +232,7 @@ if(novo){const u=mkAluno();st=seed();st.u=[u];st.dm={[u.id]:[]};st.cm=[];st.pend
 st._al=PERFIL.id;st.me=PERFIL.id;S=st;fix();if(S.u[0]&&!S.u[0].t0)S.u[0].t0=new Date().toISOString();
 if(novo&&SB)SB.from("fichas").select("dados").eq("user_id",PERFIL.id).maybeSingle().then(({data})=>{if(data&&data.dados){S.u[0]={...mkAluno(),...data.dados,id:PERFIL.id};fix();render()}else pushFicha()});else pushFicha();
 if(SB)SB.from("candidaturas").select("nome").eq("estado","aceite").limit(1).maybeSingle().then(({data})=>{const u=S.u[0];if(data&&data.nome&&u&&/^Membro /.test(u.nm||"")){u.nm=data.nome;save();render()}});
-if(!S.tg){S.tg=1;setTimeout(()=>tutShow("a"),900)}chkAcesso();
+setTimeout(()=>{if(!(S.u[0]&&S.u[0].tv))tutShow("a")},900);chkAcesso();
 rtLoad().then(c=>c&&render())};
 /* ===== Sincronização: fichas, chats e comunidade ===== */
 const UU=/^[0-9a-f]{8}-[0-9a-f]{4}-/i,isA=()=>PERFIL&&PERFIL.role=="admin";
@@ -253,6 +253,7 @@ const _fm=F.msg,_fd=F.dm;
 F.msg=f=>{const n=S.cm.length;_fm(f);if(S.cm.length>n&&SB&&PERFIL){const m=S.cm[S.cm.length-1];m.i=PERFIL.id;SB.from("comunidade").insert({user_id:PERFIL.id,nome:m.u,texto:m.t,p:!!m.p}).then(sendErr)}};
 F.dm=f=>{const id=S.me=="p"?cuid().id:S.me,n=(S.dm[id]||[]).length;_fd(f);const h=S.dm[id]||[];if(h.length>n&&UU.test(id)&&SB&&PERFIL){const m=h[h.length-1];SB.from("mensagens").insert({aluno_id:id,de:m.f,texto:m.t}).then(sendErr)}};
 
+if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("/sw.js").catch(()=>{});
 /* ===== Notificações, guia e remoção completa ===== */
 const mineC=m=>m.i?m.i==PERFIL.id:(m.u==me().nm&&(m.p?1:0)==(S.me=="p"?1:0));
 const unCom=()=>S.sn?S.cm.slice(S.sn.cm).filter(m=>!mineC(m)).length:0;
@@ -264,16 +265,16 @@ const delRemote=async p=>{toast("A apagar aluno…");try{{const{error}=await SB.
 const _rq=A.rmq,_dl=A.del;
 A.rmq=p=>{if(UU.test(p)&&S.rmc==p){delRemote(p);return}_rq(p)};
 A.del=p=>{if(UU.test(p)&&S.rmd==p){delRemote(p);return}_dl(p)};
-const TUT={a:[["Bem-vindo(a)! 👋","Uma visita rápida de 30 segundos. Podes saltar quando quiseres.",null],["Como entrar","Candidatas-te, o Pedro valida e recebes um email para definir a palavra-passe (vê também o spam).",null],["Dashboard","O teu resumo: treinos, evolução e classificação.","dash"],["Treino","Regista aqui as cargas e os treinos que fazes.","train"],["Evolução","Acompanha peso, massa gorda e massa muscular. O que ainda não mediste fica a 0.","evo"],["Comunidade","Partilha com os outros alunos. Um número vermelho mostra quantas mensagens novas tens.","com"],["Chat com o Pedro","Fala em privado com o teu treinador. O número mostra as respostas por ler.","dm"],["Perfil","Mantém os teus dados atualizados. Bons treinos! 💪","perfil"]]};
-let TK=null,TI=0;
-const tutBtn=()=>{let b=document.getElementById("tuth");const k=(S._al&&S.me&&S.me!="p")||(!S.me&&!PERFIL)?"a":null;if(!k||TK){if(b)b.remove();return}
+const TUT={a:[["Bem-vindo(a)! 👋","Uma visita rápida de 30 segundos. Podes saltar quando quiseres.",null],["Como entrar","Candidatas-te, o Pedro valida e recebes um email para definir a palavra-passe (vê também o spam).",null],["Dashboard","O teu resumo: treinos, evolução e classificação.","dash"],["Treino","Regista aqui as cargas e os treinos que fazes.","train"],["Evolução","Acompanha peso, massa gorda e massa muscular. O que ainda não mediste fica a 0.","evo"],["Comunidade","Partilha com os outros alunos. Um número vermelho mostra quantas mensagens novas tens.","com"],["Chat com o Pedro","Fala em privado com o teu treinador. O número mostra as respostas por ler.","dm"],["Guarda no telemóvel 📱","iPhone: no Safari toca em Partilhar e depois em «Adicionar ao ecrã principal». Android: no Chrome abre o menu ⋮ e escolhe «Instalar app». Fica com o ícone PB.",null],["Perfil","Mantém os teus dados atualizados. Bons treinos! 💪","perfil"]]};
+let TK=null,TI=0;const tutDone=()=>{if(S._al&&S.u[0]){S.u[0].tv=1;save()}};
+const tutBtn=()=>{let b=document.getElementById("tuth");const k=S._al&&S.me&&S.me!="p"&&!(S.u[0]&&S.u[0].tv)?"a":null;if(!k||TK){if(b)b.remove();return}
 if(!b||!b.dataset){b=document.createElement("button");b.id="tuth";b.className="bt g sm";b.style.cssText="position:fixed;left:14px;bottom:84px;z-index:9000;box-shadow:0 4px 18px rgba(0,0,0,.18)";b.textContent="❓ Como funciona";b.addEventListener("click",()=>tutShow(b.dataset.k));document.body.appendChild(b)}b.dataset.k=k};
 const tutDraw=()=>{let el=document.getElementById("tut");if(!TK){if(el)el.remove();tutBtn();return}
 const L=TUT[TK],st=L[TI],last=TI==L.length-1;if(!el||!el.style){el=document.createElement("div");el.id="tut";document.body.appendChild(el)}
 el.style.cssText="position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px 84px;pointer-events:none;background:rgba(0,0,0,.18)";
 el.innerHTML=`<div style="pointer-events:auto;background:#fff;color:#1d1d1f;max-width:420px;width:100%;border-radius:22px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.28)"><div style="display:flex;gap:6px;margin-bottom:12px">${L.map((_,i)=>`<i style="height:5px;flex:1;border-radius:3px;background:${i<=TI?"#0071e3":"#d2d2d7"}"></i>`).join("")}</div><h3 style="margin:0 0 6px;font-size:20px">${st[0]}</h3><p style="margin:0 0 16px;line-height:1.45;color:#515154">${st[1]}</p><div style="display:flex;gap:8px;justify-content:space-between"><button class="bt g sm" id="tsk">Saltar</button><span style="display:flex;gap:8px"><button class="bt sm" id="tnx">${last?"Concluir":"Seguinte"}</button></span></div></div>`;
-el.querySelector("#tsk").onclick=()=>{TK=null;tutDraw()};
-el.querySelector("#tnx").onclick=()=>{if(last){TK=null;tutDraw();return}TI++;tutStep()};
+el.querySelector("#tsk").onclick=()=>{TK=null;tutDone();tutDraw()};
+el.querySelector("#tnx").onclick=()=>{if(last){TK=null;tutDone();tutDraw();return}TI++;tutStep()};
 };
 const tutStep=()=>{const p=TUT[TK][TI][2];if(p&&S.me&&S.me!="p"){S.v=p;render()}tutDraw()};
 const tutShow=k=>{TK=k;TI=0;tutStep()};
