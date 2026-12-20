@@ -89,12 +89,26 @@ body:has(.hm-hero) .tb>span{display:none}
 .hm-bar .bt{min-height:50px}
 @media(min-width:520px){.hm-cta{flex-direction:row}.hm-cta .bt{width:auto;min-width:170px}}
 @media(min-width:760px){.hm-bar{display:none}.hm-list{grid-template-columns:repeat(2,1fr)}.hm-in{padding:44px}}
-@media(min-width:1000px){.hm-list{grid-template-columns:repeat(4,1fr)}}
+
 @keyframes hmd{from{stroke-dashoffset:640}}@keyframes hmf{from{opacity:0}}@keyframes hmpop{from{opacity:0;transform:scale(0)}}
 @keyframes hmpl{from{opacity:0;transform:scaleY(.1) scaleX(.4)}}@keyframes hmlift{50%{transform:translateY(-5px)}}
 @keyframes hmt{to{transform:translateX(-50%)}}@keyframes hmp{50%{transform:translate(-50%,-50%) scale(1.14)}}
 .hm-dot{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:reduce){.hm-hero *,.hm-track,.hm-card .ba i::after{animation:none!important}.hm-bar{transition:none}}
+
+.hm-pts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.hm-pts li{display:flex;gap:14px;align-items:flex-start;background:var(--b2);border-radius:20px;padding:14px 16px}
+.hm-pts .em{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:25px;line-height:1;background:linear-gradient(135deg,rgba(41,151,255,.2),rgba(48,209,88,.2))}
+.hm-pts b{display:block;font-size:16.5px;line-height:1.25}
+.hm-pts .d{display:block;color:var(--mu);font-size:14.5px;line-height:1.4;margin-top:3px}
+@media(min-width:760px){.hm-pts{grid-template-columns:repeat(2,1fr)}}
+.hm-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px auto 0;max-width:620px}
+.hm-card{border-radius:20px;padding:6px 6px 12px}
+.hm-card .ba{border-radius:15px;max-height:none}
+.hm-card .ba i::after{width:34px;height:34px;font-size:13px;letter-spacing:1px}
+.hm-card .im small{font-size:10px;top:8px}
+.hm-card h3{font-size:14.5px;margin:10px 6px 3px;line-height:1.2}
+.hm-card p{font-size:12.5px;line-height:1.35;margin:0 6px}
 </style></head><body><div id="app"></div><div id="t"></div><script>
 let S,T,PV,AN,TN=0;const $=q=>document.querySelector(q),lst=a=>a[a.length-1],J=a=>a.join(""),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const B=[["ag","Agachamento livre","🦵"],["lp","Leg press","🦿"],["sp","Supino reto com barra","🏋️"],["pd","Peso morto","⚡"],["rb","Remada com barra","🚣"]],XM=Object.fromEntries(B.map(b=>[b[0],{n:b[1],e:b[2]}]));
@@ -154,6 +168,7 @@ const BA=[["1","Mais definição muscular","Menos gordura abdominal e abdominais
 const home=()=>pub(`<section class="hm-hero"><svg class="hm-chart" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="hg1" x1="0" x2="1"><stop offset="0" stop-color="#2997ff"/><stop offset="1" stop-color="#30d158"/></linearGradient><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30d158" stop-opacity=".28"/><stop offset="1" stop-color="#30d158" stop-opacity="0"/></linearGradient></defs><path class="hm-area" d="M0 215 C60 210 95 172 135 168 S205 128 245 116 S330 70 400 26 L400 240 L0 240Z" fill="url(#hg2)"/><path class="hm-line" d="M0 215 C60 210 95 172 135 168 S205 128 245 116 S330 70 400 26" fill="none" stroke="url(#hg1)" stroke-width="3.5" stroke-linecap="round"/><circle class="hm-dot" cx="135" cy="168" r="5" fill="#fff"/><circle class="hm-dot d2" cx="245" cy="116" r="5" fill="#fff"/><circle class="hm-dot d3" cx="400" cy="26" r="6" fill="#30d158"/></svg>
 <div class="hm-in"><svg class="hm-bell" viewBox="0 0 260 64" aria-hidden="true"><rect x="6" y="29" width="248" height="6" rx="3" fill="#d1d1d6"/><g class="hm-pl"><rect x="44" y="6" width="12" height="52" rx="4" fill="#2997ff"/><rect x="58" y="13" width="10" height="38" rx="3.5" fill="#35a7ff"/><rect x="70" y="19" width="8" height="26" rx="3" fill="#52c7a8"/><rect x="204" y="6" width="12" height="52" rx="4" fill="#30d158"/><rect x="192" y="13" width="10" height="38" rx="3.5" fill="#34c9a0"/><rect x="182" y="19" width="8" height="26" rx="3" fill="#52c7a8"/></g></svg><h1>A sua <em>evolução</em>,<br>acompanhada<br>de perto.</h1><div class="hm-cta"><button class="bt lg" data-a="go" data-p="signup">Registar-se</button><button class="bt g lg" data-a="go" data-p="login">Entrar</button></div></div></section>
 <div class="hm-tick" aria-hidden="true"><div class="hm-track"><span>FORÇA · CONSTÂNCIA · DISCIPLINA · EVOLUÇÃO · RESULTADOS · </span><span>FORÇA · CONSTÂNCIA · DISCIPLINA · EVOLUÇÃO · RESULTADOS · </span></div></div>
+<section class="rv hm-pt"><h2 class="hm-h">AQUI, O PEDRO <span>ACOMPANHA-O</span></h2><ul class="hm-pts"><li><span class="em">🤝</span><div><b>O Pedro acompanha-o de perto</b><span class="d">Cada aluno é seguido pessoalmente, treino a treino.</span></div></li><li><span class="em">📈</span><div><b>Aqui regista a sua evolução</b><span class="d">Cargas, peso e medidas ficam guardados e o Pedro vê o seu progresso.</span></div></li><li><span class="em">💬</span><div><b>Aqui fala diretamente com o Pedro</b><span class="d">Chat privado para tirar dúvidas e receber apoio.</span></div></li><li><span class="em">🎯</span><div><b>O Pedro pergunta-lhe como está</b><span class="d">Perguntas de acompanhamento todas as semanas, para ajustar o que for preciso.</span></div></li><li><span class="em">🏆</span><div><b>Aqui desafia-se</b><span class="d">Níveis, conquistas e um pódio que o motivam a ir sempre mais longe.</span></div></li><li><span class="em">📎</span><div><b>Aqui partilha com o Pedro</b><span class="d">Fotos, PDF e Excel enviados em segurança no chat.</span></div></li><li><span class="em">📱</span><div><b>Aqui tem tudo no telemóvel</b><span class="d">Guarde a app no ecrã e abra-a como qualquer outra.</span></div></li><li><span class="em">🔒</span><div><b>Aqui os seus dados são privados</b><span class="d">As suas medidas e mensagens só são vistas por si e pelo Pedro.</span></div></li></ul></section>
 <section class="rv hm-res"><h2 class="hm-h">RESULTADOS <span>REAIS</span></h2><p class="mu">Arraste a foto para ver o antes e o depois.</p><div class="hm-list">${J(BA.map(b=>`<article class="hm-card"><div class="ba" style="--p:50%"><div class="im i${b[0]}b"><small>ANTES</small></div><div class="im af i${b[0]}a"><small>DEPOIS</small></div><i></i><input type="range" min="0" max="100" value="50" aria-label="Antes e depois"></div><h3>${b[1]}</h3><p class="mu">${b[4]?b[4]+" anos · ":""}${b[2]}</p></article>`))}</div></section>
 <div class="hm-bar"><button class="bt lg" data-a="go" data-p="signup">Registar-se</button><button class="bt g lg" data-a="go" data-p="login">Entrar</button></div>`);
 const field=(q,i)=>{const[k,l,t,r,m]=q,R=r?" required":"";return(H[i]?`<h3>${H[i]}</h3>`:"")+`<label>${l}${r?" *":""}</label>`+(m?J(t.map(o=>`<label class="cb"><input type="checkbox" name="${k}" value="${o}">${o}</label>`)):Array.isArray(t)?`<select name="${k}"${R}><option value="">Escolher…</option>${J(t.map(o=>`<option>${o}</option>`))}</select>`:`<input name="${k}" type="${t}"${R}${t=="number"?' step="any"':""}>`)};
